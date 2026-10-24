@@ -1,133 +1,155 @@
 # Parkinson's Disease Prediction Using Machine Learning and Explainable AI
 
+An evaluation of machine learning models for detecting Parkinson's disease from voice measurements, with subject-level data splitting to prevent data leakage and SHAP to interpret the model's predictions.
+
+> **Research demonstration only.** This project is not a medical device and must not be used for diagnosis.
+
+---
+
 ## Overview
 
-This project presents a machine learning-based approach for predicting Parkinson's disease from biomedical voice measurements. The project focuses on developing a complete machine learning pipeline, evaluating multiple classification models, addressing subject-level data leakage, and interpreting model predictions using Explainable AI techniques.
+The project builds a complete machine learning pipeline on the UCI Parkinson's dataset: loading the data, splitting it by subject, training and comparing eight classifiers, evaluating them on held-out subjects, explaining the predictions with SHAP, and serving the model through a Streamlit application.
 
-An interactive Streamlit application is also included to demonstrate the trained prediction model.
+The central issue is **data leakage**. The dataset contains several voice recordings from each person. If recordings are split at random, recordings from the same person end up in both the training and test sets, and the model can score well simply by recognising individual voices. In this project all splitting and cross-validation is done **by subject**.
 
-## Objectives
+## Key Findings
 
-The main objectives of this project are to:
+- Evaluated on **7 unseen subjects (43 recordings)**, the best model by accuracy was K-Nearest Neighbors, with accuracy 0.74 and F1-score 0.85.
+- A trivial classifier that predicts "Parkinson's" for every recording would score accuracy 0.72 and F1-score 0.84 on the same test set. The best model is therefore only marginally better than this baseline.
+- The SVM, used for the detailed evaluation and SHAP analysis, reached accuracy 0.63 and did not correctly identify any of the 12 healthy recordings in the test set.
+- With only 32 subjects, voice measurements alone did not separate healthy and Parkinson's subjects reliably under subject-level evaluation. The value of the project lies in the evaluation methodology and in the interpretability analysis.
 
-- Develop a machine learning pipeline for Parkinson's disease prediction.
-- Prevent subject-level data leakage during model training and evaluation.
-- Compare multiple machine learning classification algorithms.
-- Evaluate model performance using classification metrics and ROC-AUC.
-- Apply SHAP-based Explainable AI to identify important predictive features.
-- Develop an interactive Streamlit application for model demonstration.
+---
 
 ## Dataset
 
-The project uses the UCI Parkinson's dataset, which contains biomedical voice measurements collected from individuals with and without Parkinson's disease.
+The project uses the UCI Parkinson's dataset, which contains biomedical voice measurements from people with and without Parkinson's disease.
 
-A key characteristic of this dataset is that it contains multiple voice recordings from the same subjects. Therefore, randomly splitting individual recordings into training and testing sets can result in data leakage, where recordings from the same subject appear in both sets.
+| Item | Value |
+|---|---|
+| Recordings | 195 (48 healthy, 147 Parkinson's) |
+| Unique subjects | 32 (8 healthy, 24 Parkinson's) |
+| Recordings per subject | 6 or 7 |
+| Voice-based features | 22 |
+| Training set | 152 recordings from 25 subjects |
+| Test set | 43 recordings from 7 subjects (12 healthy, 31 Parkinson's) |
 
-To address this issue, subject IDs were extracted from the recording names and used for subject-level data splitting.
+The dataset is imbalanced: about 75% of recordings come from people with Parkinson's disease.
 
-### Dataset Statistics
+![Subject-level dataset statistics](figures/subject_distribution.png)
 
-- 195 recordings
-- 32 unique subjects
-- 22 voice-based predictive features
-- 152 recordings from 25 subjects in the training set
-- 43 recordings from 7 subjects in the test set
+---
 
 ## Methodology
 
-The project follows the following machine learning workflow:
-
-1. Load the Parkinson's dataset.
+1. Load the dataset.
 2. Extract subject IDs from the recording names.
-3. Separate input features and target labels.
-4. Perform subject-level train/test splitting using `GroupShuffleSplit`.
-5. Preprocess and scale the feature data where required.
-6. Train multiple machine learning classification models.
-7. Evaluate models using subject-aware cross-validation with `GroupKFold`.
-8. Select the best-performing model.
-9. Evaluate the selected model on the held-out test subjects.
-10. Apply SHAP for model explainability.
-11. Visualize model performance and feature importance.
-12. Integrate the trained model into a Streamlit application.
+3. Separate input features from target labels.
+4. Split the data into training and test sets by subject using `GroupShuffleSplit`.
+5. Scale the features where required.
+6. Train eight classification models: Logistic Regression, Decision Tree, Random Forest, SVM, K-Nearest Neighbors, Naive Bayes, XGBoost and LightGBM.
+7. Use subject-aware cross-validation with `GroupKFold` so that recordings from one subject never appear in different folds.
+8. Evaluate the models on the held-out test subjects.
+9. Interpret the SVM with SHAP.
+10. Integrate the trained model into a Streamlit application.
 
-## Machine Learning Models
-
-The following machine learning algorithms were evaluated:
-
-- Logistic Regression
-- K-Nearest Neighbors (KNN)
-- Support Vector Machine (SVM)
-- Decision Tree
-- Random Forest
-- Naive Bayes
-- XGBoost
-- LightGBM
-
-Subject-aware cross-validation was performed using `GroupKFold` to ensure that recordings from the same subject were not distributed across different validation folds.
+---
 
 ## Results
 
-The best-performing model during subject-aware cross-validation was K-Nearest Neighbors (KNN).
+### Model comparison on the held-out test subjects
 
-### Best Model
+![Model performance comparison](figures/model_comparison.png)
 
-- Model: K-Nearest Neighbors
-- Cross-validation F1-score: 0.8493
+| Model | Accuracy | Precision | Recall | F1-score | ROC-AUC |
+|---|---|---|---|---|---|
+| Majority-class baseline (always "Parkinson's") | 0.72 | 0.72 | 1.00 | 0.84 | n/a |
+| K-Nearest Neighbors | 0.74 | 0.74 | 1.00 | 0.85 | n/a |
+| SVM | 0.63 | 0.69 | 0.87 | 0.77 | 0.608 |
 
-### Held-Out Test Set
+K-Nearest Neighbors scored highest on accuracy and F1, but its recall of 1.00 comes from predicting Parkinson's for almost every test recording. Results for the other six models are in the figure above.
 
-The final model was evaluated on 43 recordings belonging to subjects that were not included in the training set.
+### Detailed evaluation of the SVM
 
-- Accuracy: 0.74
-- ROC-AUC: 0.628
+The SVM was used for the confusion matrix, ROC curve and SHAP analysis.
 
-The results demonstrate the importance of subject-level evaluation when working with biomedical datasets containing multiple observations from the same individual.
+| | Predicted healthy | Predicted Parkinson's |
+|---|---|---|
+| **Actually healthy** | 0 | 12 |
+| **Actually Parkinson's** | 4 | 27 |
 
-## Model Evaluation
+The SVM found 27 of 31 Parkinson's recordings (recall 0.87), but classified all 12 healthy recordings as Parkinson's (specificity 0.00). Its ROC-AUC of 0.608 is only slightly above chance (0.5).
 
-The project includes several evaluation visualizations:
+![Confusion matrix](figures/confusion_matrix.png)
+![ROC curve](figures/roc_curve.png)
 
-- Confusion Matrix
-- ROC Curve
-- Model Comparison
-- Subject Distribution
+These results show why subject-level evaluation matters: a random split of recordings would put the same people in both sets and would be expected to give much more optimistic numbers than the model can achieve on new people.
 
-These visualizations are available in the `figures/` directory.
+---
 
-## Explainable AI
+## Explainable AI (SHAP)
 
-SHAP (SHapley Additive exPlanations) was used to investigate the features contributing to the model's predictions.
+SHAP (SHapley Additive exPlanations) was used to examine which features drive the SVM's predictions. The analysis includes global feature importance, a summary plot, and a waterfall plot for an individual prediction.
 
-The project includes:
+![Global SHAP feature importance](figures/shap_global_importance.png)
 
-- Global feature importance analysis
-- SHAP summary plot
-- SHAP waterfall plot
+The most influential features were MDVP:APQ, PPE, spread1, NHR, D2, spread2, MDVP:Fo(Hz), RPDE, MDVP:PPQ and HNR. These measure variation in voice amplitude and pitch, noise in the voice signal, and nonlinear complexity of the voice signal.
 
-Several voice-related features were identified as influential during the explainability analysis, including:
+![SHAP summary plot](figures/shap_summary_plot.png)
 
-- RPDE
-- D2
-- MDVP:APQ
-- PPE
-- DFA
-- spread1
-- spread2
-- MDVP:Shimmer(dB)
-- MDVP:PPQ
-- HNR
+In the summary plot, higher values of MDVP:APQ, PPE, spread1, D2 and spread2 pushed predictions towards Parkinson's, while higher values of MDVP:Fo(Hz) pushed them the other way. NHR also showed a negative effect at high values, which is the opposite of what might be expected for a noise measure. This may be related to correlations between the features, and it is one reason to treat the explanations with caution.
 
-Explainable AI provides additional insight into model behavior and helps reduce the black-box nature of machine learning predictions.
+![SHAP waterfall plot for one prediction](figures/shap_waterfall.png)
+
+The waterfall plot shows how each feature moved a single recording's prediction away from the average model output.
+
+SHAP describes what the model relies on. It does not show what causes the disease.
+
+---
+
+## Limitations
+
+- **Small dataset.** There are only 32 subjects, and the test set contains 7. A single subject can change the test results substantially, so all test metrics have high variance.
+- **Class imbalance.** About 75% of recordings are from people with Parkinson's, so accuracy alone is misleading. This is why the majority-class baseline is reported.
+- **Limited generalisation.** On unseen subjects the models did little better than predicting the majority class, and the SVM misclassified every healthy test recording.
+- **Interpretation caution.** Because test performance is modest and features are correlated, the SHAP results describe this model and should not be read as clinical findings.
+- **Not for clinical use.** The project is a research and learning demonstration.
+
+---
 
 ## Streamlit Application
 
-🚀 **Live Demo:** [Open Parkinson's AI Web App](https://parkinson-ai-92jynkkiefrqbwcvjcms6o.streamlit.app/)
-The project includes an interactive Streamlit application located at:
+The interactive application is in `app/streamlit_app.py` and lets users interact with the trained model.
 
-`app/streamlit_app.py`
+To run it locally:
 
-The application provides a user interface for interacting with the trained Parkinson's disease prediction model.
+```bash
+pip install -r requirements.txt
+streamlit run app/streamlit_app.py
+```
 
-To run the application locally, use:
+---
 
-`streamlit run app/streamlit_app.py`
+## Repository Structure
+
+```
+.
+├── app/               Streamlit application
+├── data/              Dataset
+├── figures/           Evaluation and SHAP figures
+├── models/            Trained model files
+├── src/               Source code for the pipeline
+├── requirements.txt   Python dependencies
+└── README.md
+```
+
+---
+
+## Tools
+
+Python, pandas, NumPy, scikit-learn, XGBoost, LightGBM, SHAP, Matplotlib, Streamlit.
+
+## Author
+
+Sony Gul Jan Bhutto, Computer Science student at Mehran University of Engineering & Technology (MUET), Pakistan.
+[LinkedIn](https://www.linkedin.com/in/sony-gul-jan-bhutto-13061833b) | [GitHub](https://github.com/sonybhutto)
