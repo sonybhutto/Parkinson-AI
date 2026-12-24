@@ -1,3 +1,4 @@
+
 """
 Parkinson's Disease Classification
 Explainable Machine Learning for Voice Biomarker Analysis
@@ -97,12 +98,32 @@ FEATURE_NAMES = [
 
 
 # ============================================================
-# CSS
+# EVALUATION METRIC COLUMNS
+# ============================================================
+
+METRIC_COLUMNS = [
+    "Accuracy",
+    "Macro-Precision",
+    "Macro-Recall",
+    "Macro-F1",
+    "Class-0-Recall",
+    "Class-1-Recall",
+    "Balanced-Accuracy",
+    "ROC-AUC"
+]
+
+
+# ============================================================
+# CSS - PROFESSIONAL LIGHT THEME
 # ============================================================
 
 st.markdown(
     f"""
 <style>
+
+    /* =========================================
+       MAIN APPLICATION
+    ========================================= */
 
     .stApp {{
         background-color: {LIGHT_BG};
@@ -112,51 +133,46 @@ st.markdown(
     .main .block-container {{
         padding-top: 2rem;
         padding-bottom: 3rem;
-        max-width: 1400px;
+        padding-left: 2rem;
+        padding-right: 2rem;
+        max-width: 1450px;
     }}
+
+    h1, h2, h3, h4 {{
+        color: {NAVY} !important;
+    }}
+
+    p, li {{
+        color: {TEXT};
+        line-height: 1.65;
+    }}
+
+    .page-subtitle {{
+        color: {MUTED} !important;
+        font-size: 16px;
+        margin-top: -10px;
+        margin-bottom: 25px;
+    }}
+
+    /* =========================================
+       SIDEBAR
+    ========================================= */
 
     section[data-testid="stSidebar"] {{
         background-color: {DARK_NAVY};
         border-right: 1px solid #173E58;
+        min-width: 15rem !important;
+        max-width: 15rem !important;
+    }}
+
+    section[data-testid="stSidebar"] > div {{
+        width: 15rem !important;
     }}
 
     section[data-testid="stSidebar"] * {{
         color: #FFFFFF !important;
     }}
 
-    section[data-testid="stSidebar"] .stRadio label {{
-        color: #FFFFFF !important;
-    }}
-
-    section[data-testid="stSidebar"] .stRadio label:hover {{
-        color: #8ED8E2 !important;
-        background-color: rgba(255,255,255,0.08) !important;
-        border-radius: 8px;
-    }}
-
-    section[data-testid="stSidebar"] div[role="radiogroup"] label {{
-        color: #FFFFFF !important;
-        background-color: transparent !important;
-    }}
-
-    section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {{
-        color: #8ED8E2 !important;
-        background-color: rgba(31,122,140,0.25) !important;
-    }}
-
-    section[data-testid="stSidebar"] div[role="radiogroup"] label p {{
-        color: #FFFFFF !important;
-    }}
-
-    section[data-testid="stSidebar"] div[role="radiogroup"] label:hover p {{
-        color: #8ED8E2 !important;
-    }}
-
-    h1, h2, h3 {{
-        color: {NAVY} !important;
-    }}
-
-    /* Keep sidebar headings white */
     section[data-testid="stSidebar"] h1,
     section[data-testid="stSidebar"] h2,
     section[data-testid="stSidebar"] h3 {{
@@ -167,20 +183,36 @@ st.markdown(
         color: #9FD7DE !important;
     }}
 
-    .page-subtitle {{
-        color: {MUTED};
-        font-size: 16px;
-        margin-top: -10px;
-        margin-bottom: 25px;
+    section[data-testid="stSidebar"] div[role="radiogroup"] label {{
+        color: #FFFFFF !important;
+        background-color: transparent !important;
+        border-radius: 8px;
     }}
+
+    section[data-testid="stSidebar"] div[role="radiogroup"] label p {{
+        color: #FFFFFF !important;
+    }}
+
+    section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {{
+        background-color: rgba(31,122,140,0.25) !important;
+    }}
+
+    section[data-testid="stSidebar"] div[role="radiogroup"] label:hover p {{
+        color: #8ED8E2 !important;
+    }}
+
+    /* =========================================
+       RESEARCH AND METRIC CARDS
+    ========================================= */
 
     .research-card {{
         background-color: {WHITE};
         border: 1px solid {BORDER};
         border-radius: 12px;
         padding: 22px;
-        margin-bottom: 18px;
+        margin-bottom: 15px;
         box-shadow: 0 2px 8px rgba(18,59,93,0.05);
+        color: {TEXT} !important;
     }}
 
     .metric-card {{
@@ -190,60 +222,179 @@ st.markdown(
         border-radius: 10px;
         padding: 18px;
         text-align: center;
-        min-height: 125px;
+        min-height: 115px;
+        color: {TEXT} !important;
     }}
 
     .metric-number {{
-        color: {NAVY};
+        color: {NAVY} !important;
         font-size: 28px;
         font-weight: 700;
     }}
 
     .metric-label {{
-        color: {MUTED};
+        color: {MUTED} !important;
         font-size: 14px;
         margin-top: 5px;
     }}
 
+    /* =========================================
+       STREAMLIT METRICS
+    ========================================= */
+
+    [data-testid="stMetric"] {{
+        background-color: #FFFFFF !important;
+        border: 1px solid {BORDER} !important;
+        border-top: 4px solid {TEAL} !important;
+        border-radius: 10px !important;
+        padding: 16px !important;
+        min-height: 110px;
+    }}
+
+    [data-testid="stMetricLabel"],
+    [data-testid="stMetricLabel"] *,
+    [data-testid="stMetricValue"],
+    [data-testid="stMetricValue"] * {{
+        opacity: 1 !important;
+    }}
+
+    [data-testid="stMetricLabel"],
+    [data-testid="stMetricLabel"] p {{
+        color: {MUTED} !important;
+    }}
+
+    [data-testid="stMetricValue"],
+    [data-testid="stMetricValue"] * {{
+        color: {NAVY} !important;
+        font-weight: 700 !important;
+    }}
+
+    /* =========================================
+       INPUTS - WHITE BACKGROUND AND DARK TEXT
+    ========================================= */
+
+    .stNumberInput input,
+    .stTextInput input {{
+        background-color: #FFFFFF !important;
+        color: #203040 !important;
+        -webkit-text-fill-color: #203040 !important;
+        opacity: 1 !important;
+        border-color: #C9D7E0 !important;
+    }}
+
+    .stNumberInput label,
+    .stTextInput label,
+    .stSelectbox label {{
+        color: #123B5D !important;
+        font-weight: 600 !important;
+    }}
+
+    .stNumberInput button {{
+        color: #123B5D !important;
+    }}
+
+    div[data-baseweb="input"] {{
+        background-color: #FFFFFF !important;
+        border-radius: 7px;
+    }}
+
+    div[data-baseweb="input"] input {{
+        color: #203040 !important;
+        -webkit-text-fill-color: #203040 !important;
+    }}
+
+    /* =========================================
+       MESSAGE BOXES
+    ========================================= */
+
     .success-box {{
-        background-color: #EAF7EF;
-        border-left: 5px solid {GREEN};
+        background-color: #EAF6EE !important;
+        border: 1px solid #B9DCC5 !important;
+        border-left: 5px solid {GREEN} !important;
         padding: 16px;
         border-radius: 8px;
-        color: #245B3A;
+        color: #245B3A !important;
         margin: 15px 0;
+    }}
+
+    .success-box * {{
+        color: #245B3A !important;
     }}
 
     .warning-box {{
-        background-color: #FFF8E8;
-        border-left: 5px solid {GOLD};
+        background-color: #FFF8E8 !important;
+        border: 1px solid #EAD7A7 !important;
+        border-left: 5px solid {GOLD} !important;
         padding: 16px;
         border-radius: 8px;
-        color: #6D531B;
+        color: #634A19 !important;
         margin: 15px 0;
+    }}
+
+    .warning-box * {{
+        color: #634A19 !important;
     }}
 
     .danger-box {{
-        background-color: #FCEEEE;
-        border-left: 5px solid {RED};
+        background-color: #FFF0F0 !important;
+        border: 1px solid #E9BABA !important;
+        border-left: 5px solid {RED} !important;
         padding: 16px;
         border-radius: 8px;
-        color: #7B2D2D;
+        color: #762626 !important;
         margin: 15px 0;
+    }}
+
+    .danger-box * {{
+        color: #762626 !important;
     }}
 
     .info-box {{
-        background-color: {PALE_TEAL};
-        border-left: 5px solid {TEAL};
+        background-color: #EAF6F8 !important;
+        border: 1px solid #B9DCE2 !important;
+        border-left: 5px solid {TEAL} !important;
         padding: 16px;
         border-radius: 8px;
-        color: #245563;
+        color: #204D58 !important;
         margin: 15px 0;
     }}
 
+    .info-box * {{
+        color: #204D58 !important;
+    }}
+
+    /* =========================================
+       RESEARCH INTERPRETATION
+    ========================================= */
+
+    .research-interpretation {{
+        background-color: #FFF5E8 !important;
+        border: 1px solid #E8C58B !important;
+        border-left: 5px solid #C58A28 !important;
+        border-radius: 9px;
+        padding: 18px 20px;
+        margin: 15px 0;
+        color: #493719 !important;
+        line-height: 1.65;
+    }}
+
+    .research-interpretation h4 {{
+        color: #704B12 !important;
+        margin-top: 0;
+    }}
+
+    .research-interpretation p,
+    .research-interpretation strong {{
+        color: #493719 !important;
+    }}
+
+    /* =========================================
+       BUTTONS
+    ========================================= */
+
     .stButton > button {{
         background-color: {TEAL};
-        color: white !important;
+        color: #FFFFFF !important;
         border: none;
         border-radius: 8px;
         padding: 0.6rem 1.4rem;
@@ -252,13 +403,22 @@ st.markdown(
 
     .stButton > button:hover {{
         background-color: {NAVY};
-        color: white !important;
+        color: #FFFFFF !important;
         border: none;
     }}
 
-    div[data-baseweb="input"] {{
-        border-radius: 7px;
+    /* =========================================
+       TABLES
+    ========================================= */
+
+    [data-testid="stDataFrame"] {{
+        border: 1px solid {BORDER};
+        border-radius: 8px;
     }}
+
+    /* =========================================
+       FOOTER
+    ========================================= */
 
     .footer {{
         margin-top: 50px;
@@ -267,11 +427,6 @@ st.markdown(
         text-align: center;
         color: {MUTED};
         font-size: 13px;
-    }}
-
-    [data-testid="stDataFrame"] {{
-        border: 1px solid {BORDER};
-        border-radius: 8px;
     }}
 
 </style>
@@ -286,65 +441,116 @@ st.markdown(
 
 @st.cache_data
 def load_raw_dataset():
-    """Load original UCI Parkinson's dataset."""
 
     if not os.path.exists(RAW_DATA):
         return None
 
-    return pd.read_csv(RAW_DATA)
+    try:
+        return pd.read_csv(RAW_DATA)
+    except Exception:
+        return None
 
 
 @st.cache_resource
 def load_best_model():
-    """
-    Load the COMPLETE trained ML Pipeline.
 
-    The saved pipeline contains:
-        StandardScaler
-        +
-        SVC(kernel='linear')
-
-    RAW feature values must be passed directly to the pipeline.
-    """
-
-    path = os.path.join(
-        MODEL_DIR,
-        "best_model.pkl"
-    )
+    path = os.path.join(MODEL_DIR, "best_model.pkl")
 
     if not os.path.exists(path):
         return None
 
-    return joblib.load(path)
+    try:
+        return joblib.load(path)
+    except Exception:
+        return None
 
 
 @st.cache_data
 def load_model_results():
 
-    path = os.path.join(
-        MODEL_DIR,
-        "model_results.csv"
-    )
+    path = os.path.join(MODEL_DIR, "model_results.csv")
 
     if not os.path.exists(path):
         return None
 
-    df = pd.read_csv(path)
+    try:
 
-    for col in [
-        "Accuracy",
-        "Precision",
-        "Recall",
-        "F1-Score",
-        "ROC-AUC"
-    ]:
-        if col in df.columns:
-            df[col] = pd.to_numeric(
-                df[col],
-                errors="coerce"
-            )
+        df = pd.read_csv(path)
 
-    return df
+        if "Model" not in df.columns:
+            return None
+
+        for col in METRIC_COLUMNS:
+
+            if col in df.columns:
+                df[col] = pd.to_numeric(
+                    df[col],
+                    errors="coerce"
+                )
+
+        return df
+
+    except Exception:
+        return None
+
+
+# ============================================================
+# MODEL HELPERS
+# ============================================================
+
+def get_final_classifier(model):
+
+    if hasattr(model, "named_steps"):
+
+        steps = list(model.named_steps.values())
+
+        if steps:
+            return steps[-1]
+
+    return model
+
+
+def normalize_metric(value):
+
+    if pd.isna(value):
+        return np.nan
+
+    value = float(value)
+
+    if 1 < value <= 100:
+        value /= 100
+
+    if 0 <= value <= 1:
+        return value
+
+    return np.nan
+
+
+def get_class_recall_value(value):
+
+    return normalize_metric(value)
+
+
+def format_percentage(value):
+
+    normalized = normalize_metric(value)
+
+    if pd.isna(normalized):
+        return "N/A"
+
+    return f"{normalized:.2%}"
+
+
+def get_subject_ids(df):
+
+    if "name" not in df.columns:
+        return None
+
+    return (
+        df["name"]
+        .astype(str)
+        .str.extract(r"S(\d+)", expand=False)
+    )
 
 
 # ============================================================
@@ -358,15 +564,15 @@ def get_dataset_stats(df):
 
     working = df.copy()
 
-    if "name" in working.columns:
+    if "subject_id" not in working.columns:
 
-        working["subject_id"] = (
-            working["name"]
-            .str.extract(r"S(\d+)")
-            .astype(int)
-        )
+        extracted_ids = get_subject_ids(working)
+
+        if extracted_ids is not None:
+            working["subject_id"] = extracted_ids
 
     return {
+
         "recordings": len(working),
 
         "subjects": (
@@ -375,24 +581,18 @@ def get_dataset_stats(df):
             else None
         ),
 
-        "features": len(
-            [
-                c for c in working.columns
-                if c not in [
-                    "name",
-                    "status",
-                    "subject_id"
-                ]
-            ]
-        ),
+        "features": len([
+            c for c in working.columns
+            if c not in ["name", "status", "subject_id"]
+        ]),
 
         "parkinson": int(
             (working["status"] == 1).sum()
-        ),
+        ) if "status" in working.columns else 0,
 
         "healthy": int(
             (working["status"] == 0).sum()
-        )
+        ) if "status" in working.columns else 0
     }
 
 
@@ -404,28 +604,17 @@ def render_sidebar():
 
     with st.sidebar:
 
-        # ====================================================
-        # SIDEBAR HEADER
-        # ====================================================
-
         st.markdown(
-            "<div style='text-align:center; font-size:48px;'>🧠</div>",
+            "<div style='text-align:center; font-size:42px;'>🧠</div>",
             unsafe_allow_html=True
         )
 
-        st.markdown(
-            "## Parkinson's AI"
-        )
+        st.markdown("## Parkinson's AI")
 
-        st.caption(
-            "Explainable ML Research"
-        )
+        st.caption("Explainable ML Research")
 
         st.markdown("---")
-
-        st.markdown(
-            "NAVIGATION"
-        )
+        st.markdown("**NAVIGATION**")
 
         page = st.radio(
             "Navigation",
@@ -443,17 +632,13 @@ def render_sidebar():
 
         st.markdown("---")
 
-        # ====================================================
-        # RESEARCH PROTOTYPE BOX
-        # ====================================================
-
         st.markdown(
             """
             **Research Prototype**
 
             Subject-aware evaluation
 
-            GroupKFold cross-validation
+            Subject-level cross-validation
 
             Hyperparameter tuning
 
@@ -463,9 +648,7 @@ def render_sidebar():
 
         st.markdown("---")
 
-        st.caption(
-            "Academic research only"
-        )
+        st.caption("Academic research only")
 
     return page
 
@@ -501,8 +684,8 @@ def page_prediction():
     if model is None:
 
         st.error(
-            "The trained model was not found. "
-            "Please run models.py first."
+            "The trained model was not found or could not be loaded. "
+            "Please run the model training script first."
         )
 
         return
@@ -518,112 +701,55 @@ def page_prediction():
 
     stats = get_dataset_stats(df)
 
-    # --------------------------------------------------------
-    # MODEL INFORMATION
-    # --------------------------------------------------------
-
-    try:
-
-        if hasattr(model, "named_steps"):
-
-            classifier = model.named_steps["classifier"]
-
-            model_name = type(classifier).__name__
-
-        else:
-
-            model_name = type(model).__name__
-
-    except Exception:
-
-        model_name = "Trained Model"
+    classifier = get_final_classifier(model)
+    model_name = type(classifier).__name__
 
     st.markdown(
         f"""
         <div class="info-box">
             <b>Current trained model:</b> {model_name}<br>
-            The complete trained pipeline handles preprocessing
-            internally before generating predictions.
+            The saved model pipeline handles its required
+            preprocessing before generating predictions.
         </div>
         """,
         unsafe_allow_html=True
     )
 
-    # --------------------------------------------------------
-    # DATASET METRICS
-    # --------------------------------------------------------
+    # Dataset metrics
 
     if stats:
 
         c1, c2, c3, c4 = st.columns(4)
 
-        with c1:
+        metrics = [
+            (stats["recordings"], "Voice recordings"),
+            (
+                stats["subjects"]
+                if stats["subjects"] is not None else "N/A",
+                "Independent subjects"
+            ),
+            (stats["features"], "Voice features"),
+            ("SHAP", "Explainability")
+        ]
 
-            st.markdown(
-                f"""
-                <div class="metric-card">
-                    <div class="metric-number">
-                        {stats['recordings']}
-                    </div>
-                    <div class="metric-label">
-                        Voice recordings
-                    </div>
-                </div>
-                """,
-                unsafe_allow_html=True
-            )
+        for col, (value, label) in zip(
+            [c1, c2, c3, c4],
+            metrics
+        ):
 
-        with c2:
+            with col:
 
-            st.markdown(
-                f"""
-                <div class="metric-card">
-                    <div class="metric-number">
-                        {stats['subjects']}
+                st.markdown(
+                    f"""
+                    <div class="metric-card">
+                        <div class="metric-number">{value}</div>
+                        <div class="metric-label">{label}</div>
                     </div>
-                    <div class="metric-label">
-                        Independent subjects
-                    </div>
-                </div>
-                """,
-                unsafe_allow_html=True
-            )
+                    """,
+                    unsafe_allow_html=True
+                )
 
-        with c3:
-
-            st.markdown(
-                f"""
-                <div class="metric-card">
-                    <div class="metric-number">
-                        {stats['features']}
-                    </div>
-                    <div class="metric-label">
-                        Voice features
-                    </div>
-                </div>
-                """,
-                unsafe_allow_html=True
-            )
-
-        with c4:
-
-            st.markdown(
-                """
-                <div class="metric-card">
-                    <div class="metric-number">
-                        SHAP
-                    </div>
-                    <div class="metric-label">
-                        Explainability
-                    </div>
-                </div>
-                """,
-                unsafe_allow_html=True
-            )
-
-    # --------------------------------------------------------
-    # INPUT
-    # --------------------------------------------------------
+    # Input validation
 
     st.markdown("### Voice Biomarker Input")
 
@@ -635,8 +761,7 @@ def page_prediction():
     )
 
     missing_features = [
-        feature
-        for feature in FEATURE_NAMES
+        feature for feature in FEATURE_NAMES
         if feature not in df.columns
     ]
 
@@ -649,15 +774,18 @@ def page_prediction():
 
         return
 
+    if "status" not in df.columns:
+
+        st.error(
+            "The dataset does not contain the target column 'status'."
+        )
+
+        return
+
     col1, col2 = st.columns(2)
 
     input_values = {}
-
     midpoint = len(FEATURE_NAMES) // 2
-
-    # --------------------------------------------------------
-    # LEFT COLUMN
-    # --------------------------------------------------------
 
     with col1:
 
@@ -666,19 +794,16 @@ def page_prediction():
             series = pd.to_numeric(
                 df[feature],
                 errors="coerce"
-            )
+            ).dropna()
 
-            default_value = float(
-                series.median()
-            )
+            if series.empty:
 
-            min_value = float(
-                series.min()
-            )
+                st.error(f"No valid values found for {feature}.")
+                return
 
-            max_value = float(
-                series.max()
-            )
+            min_value = float(series.min())
+            max_value = float(series.max())
+            default_value = float(series.median())
 
             input_values[feature] = st.number_input(
                 feature,
@@ -686,15 +811,12 @@ def page_prediction():
                 max_value=max_value,
                 value=default_value,
                 format="%.6f",
+                key=f"input_{feature}",
                 help=(
-                    f"Typical dataset range: "
+                    f"Dataset range: "
                     f"{min_value:.6f} – {max_value:.6f}"
                 )
             )
-
-    # --------------------------------------------------------
-    # RIGHT COLUMN
-    # --------------------------------------------------------
 
     with col2:
 
@@ -703,19 +825,16 @@ def page_prediction():
             series = pd.to_numeric(
                 df[feature],
                 errors="coerce"
-            )
+            ).dropna()
 
-            default_value = float(
-                series.median()
-            )
+            if series.empty:
 
-            min_value = float(
-                series.min()
-            )
+                st.error(f"No valid values found for {feature}.")
+                return
 
-            max_value = float(
-                series.max()
-            )
+            min_value = float(series.min())
+            max_value = float(series.max())
+            default_value = float(series.median())
 
             input_values[feature] = st.number_input(
                 feature,
@@ -723,8 +842,9 @@ def page_prediction():
                 max_value=max_value,
                 value=default_value,
                 format="%.6f",
+                key=f"input_{feature}",
                 help=(
-                    f"Typical dataset range: "
+                    f"Dataset range: "
                     f"{min_value:.6f} – {max_value:.6f}"
                 )
             )
@@ -737,77 +857,33 @@ def page_prediction():
 
         predict_button = st.button(
             "🔬 Predict",
-            use_container_width=True
+            width="stretch"
         )
 
     with reset_col:
 
         if st.button(
             "Reset",
-            use_container_width=True
+            width="stretch"
         ):
 
             st.rerun()
 
-    # ========================================================
-    # PREDICTION
-    # ========================================================
+    # Prediction
 
     if predict_button:
 
         try:
 
-            # The saved model is a COMPLETE Pipeline:
-            #
-            # StandardScaler -> SVC
-            #
-            # Therefore raw feature values are passed directly
-            # into the pipeline.
-            #
-            # NO scaler.pkl is loaded.
-            # NO manual scaling is performed.
-
             input_df = pd.DataFrame(
-                [
-                    [
-                        input_values[feature]
-                        for feature in FEATURE_NAMES
-                    ]
-                ],
+                [[
+                    input_values[feature]
+                    for feature in FEATURE_NAMES
+                ]],
                 columns=FEATURE_NAMES
             )
 
-            # ------------------------------------------------
-            # RAW DATA -> COMPLETE PIPELINE
-            # ------------------------------------------------
-
-            prediction = model.predict(
-                input_df
-            )[0]
-
-            # ------------------------------------------------
-            # OPTIONAL PROBABILITY
-            # ------------------------------------------------
-
-            probability = None
-
-            if hasattr(model, "predict_proba"):
-
-                try:
-
-                    probability = float(
-                        model.predict_proba(
-                            input_df
-                        )[0][1]
-                    )
-
-                except Exception:
-
-                    probability = None
-
-            # ------------------------------------------------
-            # SVM DECISION FUNCTION
-            # ------------------------------------------------
+            prediction = model.predict(input_df)[0]
 
             decision_score = None
 
@@ -817,9 +893,7 @@ def page_prediction():
 
                     decision_score = float(
                         np.asarray(
-                            model.decision_function(
-                                input_df
-                            )
+                            model.decision_function(input_df)
                         ).ravel()[0]
                     )
 
@@ -827,23 +901,14 @@ def page_prediction():
 
                     decision_score = None
 
-            # ------------------------------------------------
-            # RESULT
-            # ------------------------------------------------
-
-            st.markdown(
-                "### Prediction Result"
-            )
+            st.markdown("### Prediction Result")
 
             if prediction == 1:
 
                 st.markdown(
                     """
                     <div class="danger-box">
-                        <h3 style="color:#7B2D2D !important;">
-                            Model Output: Parkinson's Class
-                        </h3>
-
+                        <h3>Model Output: Parkinson's Class</h3>
                         The model classified this input as belonging
                         to the Parkinson's class.
                     </div>
@@ -856,10 +921,7 @@ def page_prediction():
                 st.markdown(
                     """
                     <div class="success-box">
-                        <h3 style="color:#245B3A !important;">
-                            Model Output: Healthy Class
-                        </h3>
-
+                        <h3>Model Output: Healthy Class</h3>
                         The model classified this input as belonging
                         to the healthy class.
                     </div>
@@ -867,29 +929,10 @@ def page_prediction():
                     unsafe_allow_html=True
                 )
 
-            # ------------------------------------------------
-            # PROBABILITY IF AVAILABLE
-            # ------------------------------------------------
-
-            if probability is not None:
+            if decision_score is not None:
 
                 st.metric(
-                    "Estimated model probability for Parkinson's class",
-                    f"{probability * 100:.2f}%"
-                )
-
-                st.progress(
-                    float(probability)
-                )
-
-            # ------------------------------------------------
-            # SVM DECISION SCORE
-            # ------------------------------------------------
-
-            elif decision_score is not None:
-
-                st.metric(
-                    "SVM decision score",
+                    "Model decision score",
                     f"{decision_score:.4f}"
                 )
 
@@ -897,18 +940,13 @@ def page_prediction():
                     """
                     <div class="info-box">
                         <b>Interpretation:</b>
-                        This is the SVM decision-function score, not a
-                        probability. Values on opposite sides of the
-                        classifier's decision boundary correspond to
-                        different predicted classes.
+                        This is the model's decision-function score,
+                        not a probability. Its interpretation depends
+                        on the classifier and its decision boundary.
                     </div>
                     """,
                     unsafe_allow_html=True
                 )
-
-            # ------------------------------------------------
-            # SCIENTIFIC DISCLAIMER
-            # ------------------------------------------------
 
             st.markdown(
                 """
@@ -925,10 +963,7 @@ def page_prediction():
 
         except Exception as e:
 
-            st.error(
-                "Prediction could not be completed."
-            )
-
+            st.error("Prediction could not be completed.")
             st.exception(e)
 
 
@@ -948,20 +983,27 @@ def page_data_exploration():
     if df is None:
 
         st.error("Dataset not found.")
-
         return
 
-    st.markdown(
-        "### Dataset Overview"
-    )
+    stats = get_dataset_stats(df)
+
+    st.markdown("### Dataset Overview")
 
     c1, c2, c3, c4 = st.columns(4)
 
     metrics = [
-        ("195", "Total recordings"),
-        ("32", "Independent subjects"),
-        ("22", "Voice features"),
-        ("2", "Classes")
+        (stats["recordings"], "Total recordings"),
+        (
+            stats["subjects"]
+            if stats["subjects"] is not None else "N/A",
+            "Independent subjects"
+        ),
+        (stats["features"], "Voice features"),
+        (
+            df["status"].nunique()
+            if "status" in df.columns else "N/A",
+            "Classes"
+        )
     ]
 
     for col, (value, label) in zip(
@@ -985,24 +1027,20 @@ def page_data_exploration():
                 unsafe_allow_html=True
             )
 
-    st.markdown(
-        "### Class Distribution"
-    )
+    # Class distribution
 
-    class_counts = (
-        df["status"]
-        .value_counts()
-        .sort_index()
-    )
+    st.markdown("### Class Distribution")
 
-    fig, ax = plt.subplots(
-        figsize=(7, 4)
-    )
+    if "status" not in df.columns:
 
-    labels = [
-        "Healthy",
-        "Parkinson's"
-    ]
+        st.error("The target column 'status' is missing.")
+        return
+
+    class_counts = df["status"].value_counts().sort_index()
+
+    fig, ax = plt.subplots(figsize=(7, 4))
+
+    labels = ["Healthy", "Parkinson's"]
 
     values = [
         class_counts.get(0, 0),
@@ -1016,23 +1054,11 @@ def page_data_exploration():
         width=0.55
     )
 
-    ax.set_ylabel(
-        "Number of recordings"
-    )
+    ax.set_ylabel("Number of recordings")
+    ax.set_title("Recording-Level Class Distribution")
+    ax.grid(axis="y", alpha=0.2)
 
-    ax.set_title(
-        "Recording-Level Class Distribution"
-    )
-
-    ax.grid(
-        axis="y",
-        alpha=0.2
-    )
-
-    for bar, value in zip(
-        bars,
-        values
-    ):
+    for bar, value in zip(bars, values):
 
         ax.text(
             bar.get_x() + bar.get_width() / 2,
@@ -1045,16 +1071,12 @@ def page_data_exploration():
     fig.patch.set_facecolor("white")
     ax.set_facecolor("white")
 
-    st.pyplot(
-        fig,
-        use_container_width=True
-    )
-
+    st.pyplot(fig, width="stretch")
     plt.close(fig)
 
-    st.markdown(
-        "### Subject-Level Structure"
-    )
+    # Subject-level structure
+
+    st.markdown("### Subject-Level Structure")
 
     st.markdown(
         """
@@ -1063,98 +1085,88 @@ def page_data_exploration():
             The dataset contains multiple recordings from the same person.
             Randomly splitting individual recordings can place recordings
             from one person into both training and test sets, producing
-            overly optimistic results. This project therefore separates
+            overly optimistic results. Subject-aware splitting separates
             subjects rather than individual recordings.
         </div>
         """,
         unsafe_allow_html=True
     )
 
-    if "name" in df.columns:
+    subject_df = df.copy()
 
-        subject_df = df.copy()
+    if "subject_id" not in subject_df.columns:
 
-        subject_df["subject_id"] = (
-            subject_df["name"]
-            .str.extract(r"S(\d+)")
-            .astype(int)
+        extracted_ids = get_subject_ids(subject_df)
+
+        if extracted_ids is not None:
+            subject_df["subject_id"] = extracted_ids
+
+    if "subject_id" in subject_df.columns:
+
+        subject_df = subject_df.dropna(
+            subset=["subject_id"]
         )
 
         recordings = (
-            subject_df
-            .groupby("subject_id")
+            subject_df.groupby("subject_id")
             .size()
-            .reset_index(
-                name="recordings"
+            .reset_index(name="recordings")
+        )
+
+        if not recordings.empty:
+
+            fig, ax = plt.subplots(figsize=(10, 4))
+
+            ax.hist(
+                recordings["recordings"],
+                bins=np.arange(
+                    recordings["recordings"].min() - 0.5,
+                    recordings["recordings"].max() + 1.5,
+                    1
+                ),
+                color=TEAL,
+                edgecolor="white"
             )
-        )
 
-        fig, ax = plt.subplots(
-            figsize=(10, 4)
-        )
+            ax.set_xlabel("Recordings per subject")
+            ax.set_ylabel("Number of subjects")
+            ax.set_title("Recordings per Independent Subject")
+            ax.grid(axis="y", alpha=0.2)
 
-        ax.hist(
-            recordings["recordings"],
-            bins=np.arange(
-                recordings["recordings"].min() - 0.5,
-                recordings["recordings"].max() + 1.5,
-                1
-            ),
-            color=TEAL,
-            edgecolor="white"
-        )
+            fig.patch.set_facecolor("white")
+            ax.set_facecolor("white")
 
-        ax.set_xlabel(
-            "Recordings per subject"
-        )
+            st.pyplot(fig, width="stretch")
+            plt.close(fig)
 
-        ax.set_ylabel(
-            "Number of subjects"
-        )
+    # Dataset preview
 
-        ax.set_title(
-            "Recordings per Independent Subject"
-        )
-
-        ax.grid(
-            axis="y",
-            alpha=0.2
-        )
-
-        st.pyplot(
-            fig,
-            use_container_width=True
-        )
-
-        plt.close(fig)
-
-    st.markdown(
-        "### Dataset Preview"
-    )
+    st.markdown("### Dataset Preview")
 
     st.dataframe(
         df.head(10),
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
-    st.markdown(
-        "### Feature List"
-    )
+    st.markdown("### Feature List")
 
-    feature_table = pd.DataFrame(
-        {
-            "Feature": FEATURE_NAMES,
-            "Data Type": [
-                str(df[c].dtype)
-                for c in FEATURE_NAMES
-            ]
-        }
-    )
+    available_features = [
+        c for c in FEATURE_NAMES
+        if c in df.columns
+    ]
+
+    feature_table = pd.DataFrame({
+        "Feature": available_features,
+        "Data Type": [
+            str(df[c].dtype)
+            for c in available_features
+        ]
+    })
 
     st.dataframe(
         feature_table,
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -1167,7 +1179,7 @@ def page_model_comparison():
 
     page_header(
         "Model Comparison",
-        "Leakage-aware comparison of machine-learning algorithms"
+        "Subject-aware evaluation of machine-learning algorithms"
     )
 
     results = load_model_results()
@@ -1175,205 +1187,419 @@ def page_model_comparison():
     if results is None:
 
         st.error(
-            "Model results were not found. Run models.py first."
+            "Model results were not found or the results file "
+            "does not contain a Model column. Run the training script first."
         )
 
         return
 
+    if "Macro-F1" not in results.columns:
+
+        st.error(
+            "The model results file does not contain the required "
+            "'Macro-F1' column. Please check the output of models.py."
+        )
+
+        st.write(
+            "Available columns:",
+            results.columns.tolist()
+        )
+
+        return
+
+    results = results.dropna(
+        subset=["Macro-F1"]
+    ).copy()
+
+    if results.empty:
+
+        st.warning(
+            "No valid Macro-F1 evaluation results are available."
+        )
+
+        return
+
+    # Normalize metrics.
+
+    for metric in METRIC_COLUMNS:
+
+        if metric in results.columns:
+
+            results[metric] = results[metric].apply(
+                normalize_metric
+            )
+
     st.markdown(
         """
         <div class="info-box">
-            Models were evaluated using a subject-aware training strategy.
-            Hyperparameter tuning uses GroupKFold so recordings from the
-            same subject do not appear across training and validation folds.
+            Models are evaluated using subject-aware data splitting.
+            Subject-level cross-validation helps prevent recordings from
+            the same subject appearing in both training and validation
+            folds when implemented correctly in the training pipeline.
         </div>
         """,
         unsafe_allow_html=True
     )
 
+    # --------------------------------------------------------
+    # BEST MODEL
+    # --------------------------------------------------------
+
     best_row = results.loc[
-        results["F1-Score"].idxmax()
+        results["Macro-F1"].idxmax()
     ]
 
-    st.markdown(
-        "### Best Model"
+    best_model_name = str(best_row["Model"])
+    best_macro_f1 = best_row["Macro-F1"]
+
+    balanced_accuracy = best_row.get(
+        "Balanced-Accuracy",
+        np.nan
     )
+
+    cv_path = os.path.join(MODEL_DIR, "cv_model_results.csv")
+
+    if os.path.exists(cv_path):
+
+        cv_results = pd.read_csv(cv_path)
+
+        st.markdown("### Cross-Validation: All Models")
+
+        st.dataframe(
+            cv_results,
+            width="stretch",
+            hide_index=True
+        )
+
+        st.bar_chart(
+            cv_results.set_index("Model")["CV_F1_Macro"]
+        )
+
+        st.caption(
+            "The final model was selected using these "
+            "cross-validation scores. The results below are for "
+            "that model on the hold-out test set."
+        )
+
+    st.markdown("### Selected Model: Hold-out Test")
 
     c1, c2, c3 = st.columns(3)
 
     with c1:
 
-        st.markdown(
-            f"""
-            <div class="metric-card">
-                <div class="metric-number">
-                    {best_row['Model']}
-                </div>
-
-                <div class="metric-label">
-                    Highest F1-Score
-                </div>
-            </div>
-            """,
-            unsafe_allow_html=True
+        st.metric(
+            label="Selected Model",
+            value=best_model_name
         )
 
     with c2:
 
-        st.markdown(
-            f"""
-            <div class="metric-card">
-                <div class="metric-number">
-                    {best_row['F1-Score']:.2%}
-                </div>
-
-                <div class="metric-label">
-                    F1-Score
-                </div>
-            </div>
-            """,
-            unsafe_allow_html=True
+        st.metric(
+            label="Macro-F1",
+            value=format_percentage(best_macro_f1)
         )
 
     with c3:
 
-        st.markdown(
-            f"""
-            <div class="metric-card">
-                <div class="metric-number">
-                    {best_row['Recall']:.2%}
-                </div>
+        st.metric(
+            label="Balanced Accuracy",
+            value=format_percentage(balanced_accuracy)
+        )
 
-                <div class="metric-label">
-                    Recall
-                </div>
+    # --------------------------------------------------------
+    # CLASS-SPECIFIC RECALL
+    # --------------------------------------------------------
+
+    class_0_recall = get_class_recall_value(
+        best_row.get("Class-0-Recall", np.nan)
+    )
+
+    class_1_recall = get_class_recall_value(
+        best_row.get("Class-1-Recall", np.nan)
+    )
+
+    # --------------------------------------------------------
+    # PERFORMANCE WARNING
+    # --------------------------------------------------------
+
+    if (
+        pd.notna(class_0_recall)
+        and pd.notna(class_1_recall)
+        and (
+            class_0_recall < 0.5
+            or class_1_recall < 0.5
+        )
+    ):
+
+        st.markdown(
+            """
+            <div class="warning-box">
+                <b>Class performance warning:</b>
+                The selected model has recall below 50% for at least
+                one class. This indicates that its predictions are
+                not sufficiently balanced. The model should not be
+                described as reliable based on its overall accuracy alone.
             </div>
             """,
             unsafe_allow_html=True
         )
 
-    st.markdown(
-        "### Performance Table"
-    )
+    # --------------------------------------------------------
+    # RESEARCH INTERPRETATION
+    # --------------------------------------------------------
+
+    if (
+        pd.notna(class_0_recall)
+        and pd.notna(class_1_recall)
+    ):
+
+        recall_difference = abs(
+            class_0_recall - class_1_recall
+        )
+
+        if recall_difference >= 0.25:
+
+            interpretation_title = (
+                "Substantial difference in class recall"
+            )
+
+            interpretation_text = (
+                "The current model demonstrates a substantial "
+                "difference in recall between the two classes. "
+                "It identifies one class more frequently than "
+                "the other, indicating imbalanced class-specific "
+                "performance. The model's performance must be "
+                "interpreted cautiously and is not sufficient "
+                "to establish reliable classification or "
+                "clinical usefulness."
+            )
+
+        elif (
+            class_0_recall < 0.5
+            or class_1_recall < 0.5
+        ):
+
+            interpretation_title = (
+                "Limited class-specific performance"
+            )
+
+            interpretation_text = (
+                "The model has limited recall for at least one "
+                "class. Both class-specific performance and the "
+                "overall evaluation metrics should be considered "
+                "before drawing conclusions."
+            )
+
+        else:
+
+            interpretation_title = (
+                "More balanced class recall"
+            )
+
+            interpretation_text = (
+                "The two class-specific recall values do not show "
+                "a large difference under the selected threshold. "
+                "This does not establish clinical reliability. "
+                "The results still require cautious interpretation "
+                "and independent validation."
+            )
+
+        st.markdown(
+            f"""
+            <div class="research-interpretation">
+                <h4>Research interpretation</h4>
+                <p><b>{interpretation_title}</b></p>
+                <p>{interpretation_text}</p>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+    else:
+
+        st.info(
+            "Class-specific recall values are unavailable. "
+            "The research interpretation cannot be generated."
+        )
+
+    # --------------------------------------------------------
+    # PERFORMANCE TABLE
+    # --------------------------------------------------------
+
+    st.markdown("### Performance Table")
 
     display_df = results.copy()
 
-    for col in [
-        "Accuracy",
-        "Precision",
-        "Recall",
-        "F1-Score",
-        "ROC-AUC"
-    ]:
+    available_metrics = [
+        col for col in METRIC_COLUMNS
+        if col in display_df.columns
+    ]
 
-        if col in display_df.columns:
+    for col in available_metrics:
 
-            display_df[col] = display_df[col].apply(
-                lambda x:
-                    f"{x:.3f}"
-                    if pd.notna(x)
-                    else "N/A"
-            )
+        display_df[col] = display_df[col].apply(
+            format_percentage
+        )
 
     st.dataframe(
         display_df,
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
-    st.markdown(
-        "### Performance Visualization"
-    )
+    # --------------------------------------------------------
+    # PERFORMANCE VISUALIZATION
+    # --------------------------------------------------------
+
+    st.markdown("### Performance Visualization")
 
     metrics = [
         "Accuracy",
-        "Precision",
-        "Recall",
-        "F1-Score"
+        "Macro-Precision",
+        "Macro-Recall",
+        "Macro-F1",
+        "Balanced-Accuracy"
     ]
 
-    plot_df = results.copy()
-
-    fig, ax = plt.subplots(
-        figsize=(12, 6)
-    )
-
-    x = np.arange(
-        len(plot_df)
-    )
-
-    width = 0.18
-
-    colors = [
-        NAVY,
-        TEAL,
-        LIGHT_TEAL,
-        "#7BC0C9"
+    metrics = [
+        metric for metric in metrics
+        if metric in results.columns
+        and results[metric].notna().any()
     ]
 
-    for i, metric in enumerate(metrics):
+    if metrics:
 
-        ax.bar(
-            x + (i - 1.5) * width,
-            plot_df[metric],
-            width,
-            label=metric,
-            color=colors[i]
+        plot_df = results.copy()
+
+        fig, ax = plt.subplots(figsize=(12, 6))
+
+        x = np.arange(len(plot_df))
+        width = 0.8 / len(metrics)
+
+        colors = [
+            NAVY,
+            TEAL,
+            LIGHT_TEAL,
+            "#7BC0C9",
+            GREEN
+        ]
+
+        for i, metric in enumerate(metrics):
+
+            offsets = (
+                i - (len(metrics) - 1) / 2
+            ) * width
+
+            ax.bar(
+                x + offsets,
+                plot_df[metric],
+                width,
+                label=metric,
+                color=colors[i]
+            )
+
+        ax.set_xticks(x)
+
+        ax.set_xticklabels(
+            plot_df["Model"],
+            rotation=20,
+            ha="right"
         )
 
-    ax.set_xticks(x)
+        ax.set_ylim(0, 1.05)
+        ax.set_ylabel("Score")
+        ax.set_title("Subject-Aware Model Performance")
+        ax.legend()
+        ax.grid(axis="y", alpha=0.2)
 
-    ax.set_xticklabels(
-        plot_df["Model"],
-        rotation=20,
-        ha="right"
-    )
+        fig.patch.set_facecolor("white")
+        ax.set_facecolor("white")
 
-    ax.set_ylim(
-        0,
-        1.05
-    )
+        st.pyplot(
+            fig,
+            width="stretch"
+        )
 
-    ax.set_ylabel(
-        "Score"
-    )
+        plt.close(fig)
 
-    ax.set_title(
-        "Leakage-Aware Model Performance"
-    )
+    else:
 
-    ax.legend()
+        st.info(
+            "No performance metrics are available for visualization."
+        )
 
-    ax.grid(
-        axis="y",
-        alpha=0.2
-    )
+    # --------------------------------------------------------
+    # CLASS-SPECIFIC RECALL
+    # --------------------------------------------------------
 
-    st.pyplot(
-        fig,
-        use_container_width=True
-    )
+    recall_metrics = [
+        "Class-0-Recall",
+        "Class-1-Recall"
+    ]
 
-    plt.close(fig)
+    available_recall_metrics = [
+        metric for metric in recall_metrics
+        if metric in results.columns
+    ]
 
-    st.markdown(
-        "### Evaluation Metrics"
-    )
+    if available_recall_metrics:
+
+        st.markdown("### Class-Specific Recall")
+
+        recall_df = results[
+            ["Model"] + available_recall_metrics
+        ].copy()
+
+        recall_df = recall_df.rename(
+            columns={
+                "Class-0-Recall": "Healthy Class Recall",
+                "Class-1-Recall": "Parkinson's Class Recall"
+            }
+        )
+
+        for col in recall_df.columns:
+
+            if col != "Model":
+
+                recall_df[col] = recall_df[col].apply(
+                    format_percentage
+                )
+
+        st.dataframe(
+            recall_df,
+            width="stretch",
+            hide_index=True
+        )
+
+    # --------------------------------------------------------
+    # EVALUATION METRICS
+    # --------------------------------------------------------
+
+    st.markdown("### Evaluation Metrics")
 
     st.markdown(
         """
         **Accuracy:** Overall proportion of correct predictions.
 
-        **Precision:** Proportion of predicted Parkinson's cases that
-        actually belong to the Parkinson's class.
+        **Macro-Precision:** Average precision across both classes,
+        giving each class equal weight.
 
-        **Recall:** Proportion of Parkinson's cases correctly identified
-        by the model.
+        **Macro-Recall:** Average recall across both classes,
+        giving each class equal weight.
 
-        **F1-Score:** Harmonic mean of precision and recall.
+        **Macro-F1:** Average F1-score across both classes.
+        This is the primary model-selection metric.
 
-        **ROC-AUC:** Measures ranking ability across classification
-        thresholds when probability estimates are available.
+        **Class-0 Recall:** Proportion of healthy-class recordings
+        correctly classified.
+
+        **Class-1 Recall:** Proportion of Parkinson's-class recordings
+        correctly classified.
+
+        **Balanced Accuracy:** Average recall across both classes.
+
+        **ROC-AUC:** Measures the model's ability to distinguish
+        between classes across classification thresholds.
         """
     )
 
@@ -1418,47 +1644,39 @@ def page_explainable_ai():
 
     if os.path.exists(shap_global):
 
-        st.markdown(
-            "### Global Feature Importance"
-        )
+        st.markdown("### Global Feature Importance")
 
         st.image(
             shap_global,
-            use_container_width=True
+            width="stretch"
         )
 
     else:
 
         st.warning(
             "Global SHAP figure not found. "
-            "Run explainability.py first."
+            "Run the explainability script first."
         )
 
     if os.path.exists(shap_summary):
 
-        st.markdown(
-            "### SHAP Summary Plot"
-        )
+        st.markdown("### SHAP Summary Plot")
 
         st.image(
             shap_summary,
-            use_container_width=True
+            width="stretch"
         )
 
     if os.path.exists(shap_waterfall):
 
-        st.markdown(
-            "### Individual Prediction Explanation"
-        )
+        st.markdown("### Individual Prediction Explanation")
 
         st.image(
             shap_waterfall,
-            use_container_width=True
+            width="stretch"
         )
 
-    st.markdown(
-        "### How to Interpret SHAP"
-    )
+    st.markdown("### How to Interpret SHAP")
 
     st.markdown(
         """
@@ -1466,13 +1684,13 @@ def page_explainable_ai():
         model output.
 
         - **Positive SHAP contribution:** pushes the model toward the
-          Parkinson's class.
-        - **Negative SHAP contribution:** pushes the model away from the
-          Parkinson's class.
+          explained output class.
+        - **Negative SHAP contribution:** pushes the model away from
+          the explained output class.
         - **Larger absolute SHAP value:** stronger influence on the
           prediction.
 
-        These explanations describe **model behavior**, not biological
+        These explanations describe model behavior, not biological
         or clinical causation.
         """
     )
@@ -1501,41 +1719,57 @@ def page_experiments():
         "Evaluation methodology and reproducibility"
     )
 
-    st.markdown(
-        "### Experimental Design"
-    )
+    st.markdown("### Experimental Design")
+
+    results = load_model_results()
+
+    selected_model = "Not available"
+
+    if (
+        results is not None
+        and "Macro-F1" in results.columns
+        and not results["Macro-F1"].dropna().empty
+    ):
+
+        normalized_f1 = results["Macro-F1"].apply(
+            normalize_metric
+        )
+
+        if normalized_f1.notna().any():
+
+            best_index = normalized_f1.idxmax()
+
+            selected_model = results.loc[
+                best_index,
+                "Model"
+            ]
 
     experiment_data = [
         ["Dataset", "UCI Parkinson's Disease Dataset"],
         ["Recordings", "195"],
         ["Independent subjects", "32"],
         ["Features", "22 voice biomarkers"],
-        ["Train/Test Strategy", "Subject-aware GroupShuffleSplit"],
-        ["Cross-validation", "5-fold GroupKFold"],
-        ["Hyperparameter tuning", "GridSearchCV"],
-        ["Preprocessing", "StandardScaler inside Pipeline"],
-        ["Selected model", "Linear SVM"],
-        ["Explainability", "SHAP"],
-        ["Primary selection metric", "F1-Macro"]
+        ["Train/Test Strategy", "Subject-aware holdout split"],
+        ["Cross-validation", "Subject-level stratified cross-validation"],
+        ["Hyperparameter tuning", "As implemented in the training script"],
+        ["Preprocessing", "As saved in the trained model pipeline"],
+        ["Selected model", str(selected_model)],
+        ["Primary selection metric", "Macro-F1"],
+        ["Explainability", "SHAP"]
     ]
 
     experiment_df = pd.DataFrame(
         experiment_data,
-        columns=[
-            "Component",
-            "Method"
-        ]
+        columns=["Component", "Method"]
     )
 
     st.dataframe(
         experiment_df,
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
-    st.markdown(
-        "### Subject-Level Leakage Prevention"
-    )
+    st.markdown("### Subject-Level Leakage Prevention")
 
     st.markdown(
         """
@@ -1545,13 +1779,16 @@ def page_experiments():
         A conventional random sample split could place recordings from
         one subject in both training and test sets.
 
-        This project instead extracts the subject identifier and uses
-        **GroupShuffleSplit** to create the final train/test partition.
+        This project uses subject-aware evaluation to keep recordings
+        from the same individual together during data splitting and
+        subject-level cross-validation.
 
-        During model selection, **GroupKFold** ensures that the subject
-        groups remain separated across cross-validation folds.
+        This approach is intended to reduce subject-level data leakage
+        and provide a more meaningful evaluation on unseen subjects.
         """
     )
+
+    # Subject overlap check
 
     try:
 
@@ -1571,15 +1808,15 @@ def page_experiments():
         ):
 
             train_subjects = set(
-                pd.read_csv(
-                    train_subject_path
-                ).iloc[:, 0]
+                pd.read_csv(train_subject_path)
+                .iloc[:, 0]
+                .dropna()
             )
 
             test_subjects = set(
-                pd.read_csv(
-                    test_subject_path
-                ).iloc[:, 0]
+                pd.read_csv(test_subject_path)
+                .iloc[:, 0]
+                .dropna()
             )
 
             overlap = train_subjects.intersection(
@@ -1591,7 +1828,7 @@ def page_experiments():
                 st.markdown(
                     """
                     <div class="success-box">
-                        <b>✓ Subject leakage check passed</b><br>
+                        <b>Subject leakage check passed</b><br>
                         No subject appears in both the training and test sets.
                     </div>
                     """,
@@ -1603,12 +1840,20 @@ def page_experiments():
                 st.markdown(
                     f"""
                     <div class="danger-box">
-                        <b>⚠ Subject overlap detected</b><br>
+                        <b>Subject overlap detected</b><br>
                         {len(overlap)} subject(s) appear in both sets.
                     </div>
                     """,
                     unsafe_allow_html=True
                 )
+
+        else:
+
+            st.warning(
+                "Subject split files were not found. "
+                "The application could not independently verify "
+                "the train/test subject separation."
+            )
 
     except Exception as e:
 
@@ -1616,27 +1861,16 @@ def page_experiments():
             f"Could not perform subject overlap check: {e}"
         )
 
-    st.markdown(
-        "### Generated Evaluation Figures"
-    )
+    # Generated figures
+
+    st.markdown("### Generated Evaluation Figures")
 
     figure_files = [
-        (
-            "Model Comparison",
-            "model_comparison.png"
-        ),
-        (
-            "Confusion Matrix",
-            "confusion_matrix.png"
-        ),
-        (
-            "ROC Curve",
-            "roc_curve.png"
-        ),
-        (
-            "Subject Distribution",
-            "subject_distribution.png"
-        )
+        ("Random vs Subject-wise Split", "leakage_comparison.png"),
+        ("Model Comparison", "model_comparison.png"),
+        ("Confusion Matrix", "confusion_matrix.png"),
+        ("ROC Curve", "roc_curve.png"),
+        ("Subject Distribution", "subject_distribution.png")
     ]
 
     for title, filename in figure_files:
@@ -1648,13 +1882,11 @@ def page_experiments():
 
         if os.path.exists(path):
 
-            st.markdown(
-                f"#### {title}"
-            )
+            st.markdown(f"#### {title}")
 
             st.image(
                 path,
-                use_container_width=True
+                width="stretch"
             )
 
 
@@ -1669,21 +1901,19 @@ def page_research():
         "Scientific design, evaluation strategy, and interpretation"
     )
 
-    st.markdown(
-        "### Research Question"
-    )
+    st.markdown("### Research Question")
 
     st.markdown(
         """
-        **Can machine-learning models classify Parkinson's disease from
-        voice biomarkers while maintaining subject-independent evaluation
-        and interpretable model behavior?**
+        **Can machine-learning models classify Parkinson's disease
+        from voice biomarkers while maintaining subject-independent
+        evaluation and interpretable model behavior?**
         """
     )
 
-    st.markdown(
-        "### Research Pipeline"
-    )
+    # Research pipeline
+
+    st.markdown("### Research Pipeline")
 
     pipeline = [
         (
@@ -1694,129 +1924,115 @@ def page_research():
         (
             "02",
             "Subject Identification",
-            "Extract independent subject IDs"
+            "Identify independent subjects from recording identifiers"
         ),
         (
             "03",
             "Data Splitting",
-            "GroupShuffleSplit"
+            "Subject-aware training and test partition"
         ),
         (
             "04",
             "Model Selection",
-            "GroupKFold cross-validation"
+            "Subject-level stratified cross-validation"
         ),
         (
             "05",
             "Optimization",
-            "GridSearchCV"
+            "Hyperparameter tuning using training data"
         ),
         (
             "06",
             "Evaluation",
-            "Accuracy, precision, recall, F1, ROC-AUC"
+            "Accuracy, macro precision, macro recall, macro F1 and ROC-AUC"
         ),
         (
             "07",
             "Explainability",
-            "SHAP feature analysis"
+            "SHAP-based analysis of model predictions"
         ),
         (
             "08",
             "Interpretation",
-            "Research-oriented conclusions"
+            "Analysis of performance, limitations and model behavior"
         )
     ]
 
     for number, title, description in pipeline:
 
-        st.markdown(
-            f"""
-            <div class="research-card">
+        with st.container(border=True):
 
-                <span style="
-                    color:{TEAL};
-                    font-weight:700;
-                    font-size:14px;
-                ">
-                    {number}
-                </span>
+            col1, col2 = st.columns([0.12, 0.88])
 
-                <span style="
-                    color:{NAVY};
-                    font-size:18px;
-                    font-weight:700;
-                    margin-left:12px;
-                ">
-                    {title}
-                </span>
+            with col1:
 
-                <br>
+                st.markdown(
+                    f"""
+                    <h3 style="
+                        color:#167D8D;
+                        margin:0;
+                        font-size:20px;
+                    ">{number}</h3>
+                    """,
+                    unsafe_allow_html=True
+                )
 
-                <span style="
-                    color:{MUTED};
-                    margin-left:45px;
-                ">
-                    {description}
-                </span>
+            with col2:
 
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
+                st.markdown(f"**{title}**")
 
-    st.markdown(
-        "### Scientific Contribution"
-    )
+                st.caption(description)
+
+    # Scientific contribution
+
+    st.markdown("### Scientific Contribution")
 
     st.markdown(
         """
-        An important part of this project is demonstrating how evaluation
-        methodology can substantially affect reported machine-learning
-        performance.
+        This project focuses on investigating how evaluation
+        methodology affects reported machine-learning performance.
 
-        Because multiple recordings belong to the same individual,
-        subject-aware evaluation provides a more realistic estimate of
-        how the model may behave on previously unseen subjects.
+        The UCI Parkinson's dataset contains multiple recordings
+        from some of the same individuals. A conventional random
+        recording-level split can therefore place recordings
+        from one subject in both training and test sets.
 
-        The project therefore emphasizes **methodological rigor over
-        maximizing a performance number**.
+        Subject-aware evaluation keeps recordings from the same
+        individual together during data splitting. This is intended
+        to provide a more meaningful assessment of performance
+        on subjects not used during model training.
+
+        The project emphasizes **methodological rigor,
+        transparent evaluation and explainability rather than
+        maximizing a performance score**.
         """
     )
 
-    st.markdown(
-        "### Limitations"
-    )
+    # Limitations
+
+    st.markdown("### Limitations")
 
     limitations = [
-        "Small number of independent subjects (32)",
-        "Multiple recordings per subject",
-        "Dataset-specific characteristics",
-        "Limited demographic diversity",
-        "No external clinical validation",
-        "Voice measurements may be influenced by factors unrelated to Parkinson's disease",
-        "Research prototype only — not clinically validated"
+        "Small number of independent subjects (32).",
+        "Multiple voice recordings belong to the same subjects.",
+        "Results may depend on the characteristics of the UCI dataset.",
+        "Limited demographic diversity in the dataset.",
+        "No independent external clinical validation.",
+        "Voice measurements can be influenced by factors unrelated to Parkinson's disease.",
+        "The model is a research prototype and is not clinically validated."
     ]
 
     for limitation in limitations:
 
-        st.markdown(
-            f"- {limitation}"
-        )
+        st.markdown(f"- {limitation}")
 
     st.markdown(
-        f"""
-        <div style="
-            background-color:#FFF8E1;
-            border-left:4px solid {GOLD};
-            padding:14px 18px;
-            border-radius:6px;
-            margin-top:20px;
-        ">
-            <b>Scientific transparency:</b>
-            These limitations are intentionally documented because
-            reproducibility and appropriate interpretation are central
-            to responsible machine-learning research.
+        """
+        <div class="info-box">
+            <b>Scientific transparency</b><br><br>
+            These limitations are documented to support reproducibility,
+            responsible interpretation and a clear understanding
+            of the scope of this research.
         </div>
         """,
         unsafe_allow_html=True
@@ -1837,21 +2053,17 @@ def page_about():
     st.markdown(
         """
         <div class="research-card">
+            <h3>What is this project?</h3>
 
-        <h3>What is this project?</h3>
-
-        A research-oriented machine-learning project investigating
-        Parkinson's disease classification from voice biomarkers using
-        subject-aware evaluation and Explainable AI.
-
+            A research-oriented machine-learning project investigating
+            Parkinson's disease classification from voice biomarkers
+            using subject-aware evaluation and Explainable AI.
         </div>
         """,
         unsafe_allow_html=True
     )
 
-    st.markdown(
-        "### Dataset"
-    )
+    st.markdown("### Dataset")
 
     st.markdown(
         """
@@ -1864,13 +2076,12 @@ def page_about():
         """
     )
 
-    st.markdown(
-        "### Machine Learning"
-    )
+    st.markdown("### Machine Learning")
 
     st.markdown(
         """
-        The project compares multiple algorithms:
+        The project includes several candidate machine-learning
+        algorithms for experimentation and evaluation:
 
         - Logistic Regression
         - Decision Tree
@@ -1881,14 +2092,13 @@ def page_about():
         - XGBoost
         - LightGBM
 
-        Hyperparameters are optimized using **GridSearchCV with
-        GroupKFold cross-validation**.
+        Hyperparameter optimization and model selection are performed
+        using the subject-aware validation methodology implemented
+        in the training script.
         """
     )
 
-    st.markdown(
-        "### Explainability"
-    )
+    st.markdown("### Explainability")
 
     st.markdown(
         """
@@ -1897,9 +2107,7 @@ def page_about():
         """
     )
 
-    st.markdown(
-        "### Technical Stack"
-    )
+    st.markdown("### Technical Stack")
 
     tech = pd.DataFrame(
         {
@@ -1911,8 +2119,9 @@ def page_about():
                 "LightGBM",
                 "SHAP",
                 "Streamlit",
-                "Matplotlib / Seaborn"
+                "Matplotlib"
             ],
+
             "Purpose": [
                 "Programming",
                 "Data processing",
@@ -1928,25 +2137,29 @@ def page_about():
 
     st.dataframe(
         tech,
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
-    st.markdown(
-        "### Research Disclaimer"
-    )
+    # Research disclaimer
+
+    st.markdown("### Research Disclaimer")
 
     st.markdown(
         """
         <div class="danger-box">
-            <b>This model is a research prototype.</b><br><br>
+            <h3>This model is a research prototype.</h3>
 
-            It is not clinically validated and must not be used for
-            medical diagnosis, treatment decisions, clinical screening,
-            or patient risk assessment.
+            <p>
+                It is not clinically validated and must not be used
+                for medical diagnosis, treatment decisions, clinical
+                screening, or patient risk assessment.
+            </p>
 
-            All predictions and explanations are research outputs and
-            should be interpreted with caution.
+            <p>
+                All predictions and explanations are research outputs
+                and should be interpreted with caution.
+            </p>
         </div>
         """,
         unsafe_allow_html=True
@@ -1962,12 +2175,19 @@ def main():
     selected_page = render_sidebar()
 
     pages = {
+
         "Prediction": page_prediction,
+
         "Data Exploration": page_data_exploration,
+
         "Model Comparison": page_model_comparison,
+
         "Explainable AI": page_explainable_ai,
+
         "Experiments": page_experiments,
+
         "Research": page_research,
+
         "About": page_about
     }
 
@@ -1978,30 +2198,25 @@ def main():
 
     page_function()
 
-    # ========================================================
-    # FOOTER
-    # ========================================================
+    # Footer
+
+    st.markdown("---")
 
     st.markdown(
-        "---"
+        "**Parkinson's AI Research Prototype**"
     )
 
-    st.markdown(
-        """
-        <div class="footer">
-            <strong>Parkinson's AI Research Prototype</strong><br><br>
+    st.caption(
+        "Built with Streamlit, Scikit-learn, SHAP, XGBoost and LightGBM"
+    )
 
-            Built with Streamlit, Scikit-learn, SHAP, XGBoost
-            and LightGBM<br><br>
+    st.caption(
+        "Data source: UCI Machine Learning Repository — "
+        "Parkinson's Disease Dataset"
+    )
 
-            <span style="font-size:11px;">
-                Data source: UCI Machine Learning Repository —
-                Parkinson's Disease Dataset<br>
-                Research prototype — Not clinically validated
-            </span>
-        </div>
-        """,
-        unsafe_allow_html=True
+    st.caption(
+        "Research prototype — Not clinically validated"
     )
 
 

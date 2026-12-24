@@ -114,35 +114,24 @@ def create_roc_curve(y_test, y_proba, model_name="Model"):
     plt.close()
     return auc
 
-def create_model_comparison_chart(results_df):
-    """Create model comparison bar chart"""
-    if results_df is None:
+def create_model_comparison_chart(results_df=None):
+    """Compare all models by cross-validation Macro-F1"""
+    try:
+        cv_df = pd.read_csv('models/cv_model_results.csv')
+    except FileNotFoundError:
+        print("No CV results found. Run models.py first.")
         return
-    
-    fig, ax = plt.subplots(figsize=(12, 6))
-    
-    metrics = ['Accuracy', 'Precision', 'Recall', 'F1-Score']
-    x = np.arange(len(results_df['Model']))
-    width = 0.2
-    
-    colors = ['#123B5D', '#1F7A8C', '#4A9BAA', '#7BC0C9']
-    
-    for i, metric in enumerate(metrics):
-        values = results_df[metric].astype(float)
-        ax.bar(x + i*width, values, width, label=metric, color=colors[i])
-    
-    ax.set_xlabel('Model')
-    ax.set_ylabel('Score')
-    ax.set_title('Model Performance Comparison', fontsize=14, fontweight='bold')
-    ax.set_xticks(x + width * 1.5)
-    ax.set_xticklabels(results_df['Model'], rotation=15, ha='right')
-    ax.legend(loc='lower right')
-    ax.set_ylim(0, 1)
-    ax.grid(axis='y', alpha=0.3)
-    plt.tight_layout()
-    plt.savefig('figures/model_comparison.png', dpi=300, bbox_inches='tight')
-    plt.close()
 
+    fig, ax = plt.subplots(figsize=(12, 6))
+    bars = ax.bar(cv_df['Model'], cv_df['CV_F1_Macro'], color='#1F7A8C')
+    ax.bar_label(bars, fmt='%.2f')
+    ax.set_ylabel('Cross-validation Macro-F1')
+    ax.set_title('Model Comparison (subject-level CV)', fontsize=14, fontweight='bold')
+    ax.set_ylim(0, 1)
+    plt.xticks(rotation=15, ha='right')
+    plt.tight_layout()
+    plt.savefig('figures/model_comparison.png', dpi=300)
+    plt.close()
 def create_subject_distribution():
     """Create subject distribution visualization"""
     stats = get_subject_stats()
