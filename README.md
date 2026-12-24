@@ -1,132 +1,82 @@
-# Parkinson's Disease Prediction Using Machine Learning and Explainable AI
+# Parkinson's Disease Classification from Voice: Data Leakage and Explainable AI
+
+A study of how data splitting changes the measured performance of machine learning models that classify Parkinson's disease from voice measurements.
+
+> **Research demonstration only.** This project is not a medical device and must not be used for diagnosis.
 
 ## Overview
 
-This project presents a machine learning-based approach for predicting Parkinson's disease from biomedical voice measurements. The project focuses on developing a complete machine learning pipeline, evaluating multiple classification models, addressing subject-level data leakage, and interpreting model predictions using Explainable AI techniques.
+The dataset has several voice recordings from each person. If recordings are split at random, the same person can appear in both training and test data, so the scores look better than they would be for new people. This project compares random (record-wise) splitting with subject-wise splitting.
 
-An interactive Streamlit application is also included to demonstrate the trained prediction model.
+## Key Findings
 
-## Objectives
+Repeated 5-fold cross-validation (20 repeats):
 
-The main objectives of this project are to:
+| Model | ROC-AUC, random split | ROC-AUC, subject-wise split | Specificity, subject-wise |
+|---|---|---|---|
+| Logistic Regression | 0.90 | 0.79 | 0.55 |
+| Random Forest | 0.96 | 0.77 | 0.37 |
+| Linear SVM | 0.89 | 0.75 | 0.54 |
+| K-Nearest Neighbors | 0.97 | 0.75 | 0.35 |
+| RBF SVM | 0.93 | 0.70 | 0.49 |
 
-- Develop a machine learning pipeline for Parkinson's disease prediction.
-- Prevent subject-level data leakage during model training and evaluation.
-- Compare multiple machine learning classification algorithms.
-- Evaluate model performance using classification metrics and ROC-AUC.
-- Apply SHAP-based Explainable AI to identify important predictive features.
-- Develop an interactive Streamlit application for model demonstration.
+- Random splitting inflates performance.
+- With subject-wise splitting there is still some signal, but specificity is low. The models are **not suitable for diagnosis**.
+
+![Random vs subject-wise split](figures/leakage_comparison.png)
+
+These runs use fixed model settings, with balanced class weights where supported. Reproduce them with `python src/robust_evaluation.py`.
 
 ## Dataset
 
-The project uses the UCI Parkinson's dataset, which contains biomedical voice measurements collected from individuals with and without Parkinson's disease.
+[UCI Parkinson's dataset](https://archive.ics.uci.edu/dataset/174/parkinsons) (Little et al.)
 
-A key characteristic of this dataset is that it contains multiple voice recordings from the same subjects. Therefore, randomly splitting individual recordings into training and testing sets can result in data leakage, where recordings from the same subject appear in both sets.
+| Item | Value |
+|---|---|
+| Recordings | 195 (48 healthy, 147 Parkinson's) |
+| Subject IDs | 32 (8 healthy, 24 Parkinson's) |
+| Voice features | 22 |
+| Hold-out split | 152 training and 43 test recordings (25 and 7 subjects) |
 
-To address this issue, subject IDs were extracted from the recording names and used for subject-level data splitting.
+UCI's description says 31 people; the data file contains 32 subject IDs.
 
-### Dataset Statistics
+![Subject-level dataset statistics](figures/subject_distribution.png)
 
-- 195 recordings
-- 32 unique subjects
-- 22 voice-based predictive features
-- 152 recordings from 25 subjects in the training set
-- 43 recordings from 7 subjects in the test set
+## Model tuning and hold-out test
 
-## Methodology
+`src/models.py` tunes eight classifiers with subject-level stratified 5-fold cross-validation and selects one by Macro-F1. The selected model is an RBF SVM (cross-validation Macro-F1 0.72, standard deviation 0.18).
 
-The project follows the following machine learning workflow:
+![Model comparison](figures/model_comparison.png)
 
-1. Load the Parkinson's dataset.
-2. Extract subject IDs from the recording names.
-3. Separate input features and target labels.
-4. Perform subject-level train/test splitting using `GroupShuffleSplit`.
-5. Preprocess and scale the feature data where required.
-6. Train multiple machine learning classification models.
-7. Evaluate models using subject-aware cross-validation with `GroupKFold`.
-8. Select the best-performing model.
-9. Evaluate the selected model on the held-out test subjects.
-10. Apply SHAP for model explainability.
-11. Visualize model performance and feature importance.
-12. Integrate the trained model into a Streamlit application.
+On the hold-out test set it reached accuracy 0.60, balanced accuracy 0.42 and ROC-AUC 0.35, and classified all 12 healthy recordings as Parkinson's. The test set has only 2 healthy people, so this result is very unstable.
 
-## Machine Learning Models
+## Explainability
 
-The following machine learning algorithms were evaluated:
+SHAP can be used to inspect the selected model (`src/explainability.py`). Because test performance is poor and many features are highly correlated, SHAP results should not be read as clinical findings.
 
-- Logistic Regression
-- K-Nearest Neighbors (KNN)
-- Support Vector Machine (SVM)
-- Decision Tree
-- Random Forest
-- Naive Bayes
-- XGBoost
-- LightGBM
+## Limitations
 
-Subject-aware cross-validation was performed using `GroupKFold` to ensure that recordings from the same subject were not distributed across different validation folds.
+- Small dataset with only 8 healthy subjects.
+- About 75% of recordings are from people with Parkinson's.
+- One dataset, with no external validation.
+- Not for clinical use.
 
-## Results
+## How to run
 
-The best-performing model during subject-aware cross-validation was K-Nearest Neighbors (KNN).
+```bash
+pip install -r requirements.txt
+python src/preprocessing.py
+python src/models.py
+python src/evaluation.py
+python src/robust_evaluation.py
+streamlit run app/streamlit_app.py
+```
 
-### Best Model
+## Tools
 
-- Model: K-Nearest Neighbors
-- Cross-validation F1-score: 0.8493
+Python, pandas, NumPy, scikit-learn, XGBoost, LightGBM, SHAP, Matplotlib, Streamlit.
 
-### Held-Out Test Set
+## Author
 
-The final model was evaluated on 43 recordings belonging to subjects that were not included in the training set.
-
-- Accuracy: 0.74
-- ROC-AUC: 0.628
-
-The results demonstrate the importance of subject-level evaluation when working with biomedical datasets containing multiple observations from the same individual.
-
-## Model Evaluation
-
-The project includes several evaluation visualizations:
-
-- Confusion Matrix
-- ROC Curve
-- Model Comparison
-- Subject Distribution
-
-These visualizations are available in the `figures/` directory.
-
-## Explainable AI
-
-SHAP (SHapley Additive exPlanations) was used to investigate the features contributing to the model's predictions.
-
-The project includes:
-
-- Global feature importance analysis
-- SHAP summary plot
-- SHAP waterfall plot
-
-Several voice-related features were identified as influential during the explainability analysis, including:
-
-- RPDE
-- D2
-- MDVP:APQ
-- PPE
-- DFA
-- spread1
-- spread2
-- MDVP:Shimmer(dB)
-- MDVP:PPQ
-- HNR
-
-Explainable AI provides additional insight into model behavior and helps reduce the black-box nature of machine learning predictions.
-
-## Streamlit Application
-
-The project includes an interactive Streamlit application located at:
-
-`app/streamlit_app.py`
-
-The application provides a user interface for interacting with the trained Parkinson's disease prediction model.
-
-To run the application locally, use:
-
-`streamlit run app/streamlit_app.py`
+Gul Jan Bhutto, BS Computer Science student at Mehran University of Engineering & Technology (MUET), Pakistan.
+[LinkedIn](https://www.linkedin.com/in/sony-gul-jan-bhutto-13061833b) | [GitHub](https://github.com/sonybhutto)

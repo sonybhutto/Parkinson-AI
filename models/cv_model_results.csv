@@ -1,9 +1,9 @@
-Model,CV_F1_Macro,Best_Params
-SVM,0.7401638316556769,"{'classifier__C': 0.1, 'classifier__gamma': 'scale', 'classifier__kernel': 'linear'}"
-Logistic Regression,0.7343701583197382,"{'classifier__C': 0.1, 'classifier__solver': 'liblinear'}"
-XGBoost,0.7341386923888459,"{'classifier__learning_rate': 0.3, 'classifier__max_depth': 5, 'classifier__n_estimators': 50, 'classifier__subsample': 0.8}"
-Random Forest,0.7130664302746682,"{'classifier__max_depth': 3, 'classifier__min_samples_leaf': 1, 'classifier__min_samples_split': 2, 'classifier__n_estimators': 100}"
-LightGBM,0.6855614035087718,"{'classifier__learning_rate': 0.01, 'classifier__max_depth': 3, 'classifier__n_estimators': 200}"
-KNN,0.6304887680716715,"{'classifier__n_neighbors': 11, 'classifier__weights': 'uniform'}"
-Decision Tree,0.6268205199056263,"{'classifier__max_depth': 3, 'classifier__min_samples_leaf': 4, 'classifier__min_samples_split': 2}"
-Naive Bayes,0.6003870534227678,None
+Model,CV_F1_Macro,CV_F1_Std,Best_Params
+XGBoost,0.7374068952909923,0.18741004206098325,"{'classifier__learning_rate': 0.3, 'classifier__max_depth': 2, 'classifier__n_estimators': 100, 'classifier__subsample': 0.8}"
+SVM,0.7153029510172367,0.18071150091986754,"{'classifier__C': 10, 'classifier__gamma': 'scale', 'classifier__kernel': 'rbf'}"
+Decision Tree,0.7086931642181871,0.20581607769721794,"{'classifier__max_depth': 5, 'classifier__min_samples_leaf': 2, 'classifier__min_samples_split': 2}"
+Logistic Regression,0.7072782388713088,0.1923006065598074,"{'classifier__C': 0.01, 'classifier__solver': 'liblinear'}"
+KNN,0.6997346304489163,0.21240045962258317,"{'classifier__n_neighbors': 11, 'classifier__weights': 'uniform'}"
+LightGBM,0.6968047825190682,0.21272179880081488,"{'classifier__learning_rate': 0.3, 'classifier__max_depth': 7, 'classifier__n_estimators': 100, 'classifier__num_leaves': 7}"
+Random Forest,0.6729872814832432,0.20275893899703734,"{'classifier__max_depth': 5, 'classifier__min_samples_leaf': 2, 'classifier__min_samples_split': 2, 'classifier__n_estimators': 200}"
+Naive Bayes,0.5968282695480331,0.20486370930285747,{'classifier__var_smoothing': 1e-12}
